@@ -76,8 +76,9 @@ open "/Applications/Yomlecta.app"
 
 ### 開発環境
 
-- [Bun](https://bun.sh/)
-- Rust toolchain
+- [Bun](https://bun.sh/)（`package.json` の `packageManager` を参照）
+- [Node.js](https://nodejs.org/)（Vite+ CLI 用。バージョンは `.node-version` を参照）
+- Rust toolchain（`rust-toolchain.toml` を参照）
 - Xcode Command Line Tools（Swiftのsidecarをビルドするため）
 
 ### 開発環境のセットアップ

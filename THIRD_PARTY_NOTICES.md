@@ -1,6 +1,6 @@
 # Third-party notices
 
-Yomlecta 0.22.0 の macOS Apple Silicon 配布物で使用する、アプリ本体以外のソフトウェアとモデルを記載します。アプリ本体のコードにはリポジトリ直下の [MIT License](./LICENSE) が適用されますが、ここに記載する外部コンポーネントにはそれぞれのライセンスと追加条件が適用されます。
+Yomlecta の macOS Apple Silicon 配布物で使用する、アプリ本体以外のソフトウェアとモデルを記載します。アプリ本体のコードにはリポジトリ直下の [MIT License](./LICENSE) が適用されますが、ここに記載する外部コンポーネントにはそれぞれのライセンスと追加条件が適用されます。
 
 このファイルの確認日: 2026-09-25
 
@@ -8,11 +8,11 @@ Yomlecta 0.22.0 の macOS Apple Silicon 配布物で使用する、アプリ本�
 
 ### FFmpeg / ffprobe
 
-- バージョン: FFmpeg/ffprobe 9.0.1、Apple Silicon arm64、Martin Riedl build serverのRelease build
-- 取得元: [FFmpeg ZIP](https://ffmpeg.martin-riedl.de/download/macos/arm64/1787073674_9.0.1/ffmpeg.zip)、[ffprobe ZIP](https://ffmpeg.martin-riedl.de/download/macos/arm64/1787073674_9.0.1/ffprobe.zip)
-- SHA-256: `ffmpeg` = `8287a1b2229e05eb41859f073e18e6c52c60a778f2f5e6881070fe51b79407fe`、`ffprobe` = `102a26b8940a053298d9929bfaae71e4b6ef65ba5f19a99a88c433108560741a`
-- ライセンス: `--enable-gpl` を含むビルド設定のため、FFmpeg部分はLGPL-onlyではなくGPL v2以降の条件が適用されます。さらに、組み込まれたコーデック・ライブラリには個別のライセンスがあります。[FFmpegの公式ライセンス説明](https://ffmpeg.org/legal.html)と[LICENSEの詳細](https://ffmpeg.org/doxygen/trunk/md_LICENSE.html)を確認してください。
-- 対応ソースコード: [FFmpeg 9.0.1 source](https://ffmpeg.org/releases/ffmpeg-9.0.1.tar.xz)、[Martin Riedlのbuild script](https://git.martin-riedl.de/ffmpeg/build-script)、[build server](https://ffmpeg.martin-riedl.de/)。この配布物の取得設定は [prepare-sidecars.ts](https://github.com/SaitomTech/Yomlecta/blob/develop/scripts/prepare-sidecars.ts)、ビルド設定は実体の `ffmpeg -buildconf` で確認できます。
+- バージョン: FFmpeg/ffprobe 9.1、Apple Silicon arm64、Martin Riedl build serverのRelease build
+- 取得元: [FFmpeg ZIP](https://ffmpeg.martin-riedl.de/download/macos/arm64/1795207104_9.1/ffmpeg.zip)、[ffprobe ZIP](https://ffmpeg.martin-riedl.de/download/macos/arm64/1795207104_9.1/ffprobe.zip)
+- SHA-256: `ffmpeg` = `1f66e9a690a7f1c9e60b012379f8869c11818d1797f45b21dbb2f2564ba61ae1`、`ffprobe` = `6ef2df5f575042923a28537ab37adf936f28bf3e7b85de23a1447ed447ec1dbd`
+- ライセンス: ビルド設定に `--enable-gpl` と `--enable-version3` が含まれるため、FFmpeg部分にはGPL v3以降の条件が適用されます。組み込まれたコーデック・ライブラリには個別のライセンスがあります。詳しくは[FFmpegの公式ライセンス説明](https://ffmpeg.org/legal.html)と[LICENSEの詳細](https://ffmpeg.org/doxygen/trunk/md_LICENSE.html)を参照してください。
+- 対応ソースコード: [FFmpeg 9.1 source](https://ffmpeg.org/releases/ffmpeg-9.1.tar.xz)、[Martin Riedlのbuild script](https://git.martin-riedl.de/ffmpeg/build-script)、[build server](https://ffmpeg.martin-riedl.de/)。この配布物の取得設定は [prepare-sidecars.ts](https://github.com/SaitomTech/Yomlecta/blob/develop/scripts/prepare-sidecars.ts)、ビルド設定は実体の `ffmpeg -buildconf` で確認できます。
 - 著作権表示: Copyright (c) 2000-2026 the FFmpeg developers (`ffmpeg`)、Copyright (c) 2007-2026 the FFmpeg developers (`ffprobe`)
 
 ### whisper.cpp
@@ -25,19 +25,19 @@ Yomlecta 0.22.0 の macOS Apple Silicon 配布物で使用する、アプリ本�
 
 ### llama.cpp
 
-- バージョン: `b10516`（`llama-server` と `llama-runtime` のdylib）
-- 取得元: [llama.cpp b10516 release](https://github.com/ggml-org/llama.cpp/releases/tag/b10516)
-- SHA-256: `ee3324327d621026ae80c24031670e65fa62a0b23a3a027dbe2f65f240affd30`（取得アーカイブ）
-- ライセンス: [llama.cpp MIT License](https://github.com/ggml-org/llama.cpp/blob/b10516/LICENSE)
+- バージョン: `b12977`（`llama-server` と `llama-runtime` のdylib）
+- 取得元: [llama.cpp b12977 release](https://github.com/ggml-org/llama.cpp/releases/tag/b12977)
+- SHA-256: `3eca6041c3a4e1a42c56136c34b88c55f5dc52028b8947f3e688548de1d7b1c9`（取得アーカイブ）
+- ライセンス: [llama.cpp MIT License](https://github.com/ggml-org/llama.cpp/blob/b12977/LICENSE)
 - 著作権表示: Copyright (c) 2023-2026 The ggml authors
 
 ### yt-dlp
 
-- バージョン: `2026.08.19`（macOS arm64用 `yt-dlp_macos`）
-- 取得元: [yt-dlp 2026.08.19 release](https://github.com/yt-dlp/yt-dlp/releases/tag/2026.08.19)
-- SHA-256: `0f192b7ec147ab6288885d6351d9ab67367640029b4377576ef46dd79cf7b202`
-- yt-dlp本体のライセンス: [Unlicense](https://github.com/yt-dlp/yt-dlp/blob/2026.08.19/LICENSE)
-- PyInstaller実行ファイルに含まれる第三者コンポーネント: [yt-dlp 2026.08.19 THIRD_PARTY_LICENSES.txt](https://github.com/yt-dlp/yt-dlp/blob/2026.08.19/THIRD_PARTY_LICENSES.txt)。このファイルにはPythonなどのライセンスと、含まれるコンポーネントのソース取得先が記載されています。
+- バージョン: `2026.11.23`（macOS arm64用 `yt-dlp_macos`）
+- 取得元: [yt-dlp 2026.11.23 release](https://github.com/yt-dlp/yt-dlp/releases/tag/2026.11.23)
+- SHA-256: `57654854886d0398a798895aadf5173e2749fbb5e249b9f3728022ab376e11fb`
+- yt-dlp本体のライセンス: [Unlicense](https://github.com/yt-dlp/yt-dlp/blob/2026.11.23/LICENSE)
+- PyInstaller実行ファイルに含まれる第三者コンポーネント: [yt-dlp 2026.11.23 THIRD_PARTY_LICENSES.txt](https://github.com/yt-dlp/yt-dlp/blob/2026.11.23/THIRD_PARTY_LICENSES.txt)。このファイルにはPythonなどのライセンスと、含まれるコンポーネントのソース取得先が記載されています。
 
 ### アプリ固有のhelper
 

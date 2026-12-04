@@ -29,21 +29,21 @@ const APPLE_TRANSLATOR_SOURCE = join(
 )
 const APPLE_TRANSLATOR_SIDECAR_NAME = 'apple-translator'
 const YT_DLP_SIDECAR_NAME = 'yt-dlp'
-const YT_DLP_VERSION = '2026.08.19'
-const RELEASE_DIRECTORY = '1787073674_9.0.1'
+const YT_DLP_VERSION = '2026.11.23'
+const RELEASE_DIRECTORY = '1795207104_9.1'
 const DOWNLOAD_TIMEOUT_MS = 10 * 60 * 1000
 const DOWNLOAD_PROGRESS_INTERVAL_MS = 30 * 1000
 const LLAMA_RUNTIME_FILES = {
   'libllama-server-impl.dylib': 'libllama-server-impl.dylib',
-  'libllama-common.0.dylib': 'libllama-common.0.4.0.dylib',
-  'libmtmd.0.dylib': 'libmtmd.0.4.0.dylib',
-  'libllama.0.dylib': 'libllama.0.4.0.dylib',
-  'libggml.0.dylib': 'libggml.0.23.0.dylib',
-  'libggml-cpu.0.dylib': 'libggml-cpu.0.23.0.dylib',
-  'libggml-blas.0.dylib': 'libggml-blas.0.23.0.dylib',
-  'libggml-metal.0.dylib': 'libggml-metal.0.23.0.dylib',
-  'libggml-rpc.0.dylib': 'libggml-rpc.0.23.0.dylib',
-  'libggml-base.0.dylib': 'libggml-base.0.23.0.dylib',
+  'libllama-common.1.dylib': 'libllama-common.1.1.1.dylib',
+  'libmtmd.1.dylib': 'libmtmd.1.1.1.dylib',
+  'libllama.1.dylib': 'libllama.1.1.1.dylib',
+  'libggml.1.dylib': 'libggml.1.2.0.dylib',
+  'libggml-cpu.1.dylib': 'libggml-cpu.1.2.0.dylib',
+  'libggml-blas.1.dylib': 'libggml-blas.1.2.0.dylib',
+  'libggml-metal.1.dylib': 'libggml-metal.1.2.0.dylib',
+  'libggml-rpc.1.dylib': 'libggml-rpc.1.2.0.dylib',
+  'libggml-base.1.dylib': 'libggml-base.1.2.0.dylib',
 } as const
 
 type Sidecar = {
@@ -61,13 +61,13 @@ const SIDECARS: Sidecar[] = [
     name: 'ffmpeg',
     archive: 'zip',
     url: `https://ffmpeg.martin-riedl.de/download/macos/arm64/${RELEASE_DIRECTORY}/ffmpeg.zip`,
-    sha256: '8287a1b2229e05eb41859f073e18e6c52c60a778f2f5e6881070fe51b79407fe',
+    sha256: '1f66e9a690a7f1c9e60b012379f8869c11818d1797f45b21dbb2f2564ba61ae1',
   },
   {
     name: 'ffprobe',
     archive: 'zip',
     url: `https://ffmpeg.martin-riedl.de/download/macos/arm64/${RELEASE_DIRECTORY}/ffprobe.zip`,
-    sha256: '102a26b8940a053298d9929bfaae71e4b6ef65ba5f19a99a88c433108560741a',
+    sha256: '6ef2df5f575042923a28537ab37adf936f28bf3e7b85de23a1447ed447ec1dbd',
   },
   {
     name: 'whisper-cli',
@@ -82,8 +82,8 @@ const SIDECARS: Sidecar[] = [
     archiveEntry: 'llama-server',
     runtimeDirectory: 'llama-runtime',
     runtimeFiles: LLAMA_RUNTIME_FILES,
-    url: 'https://github.com/ggml-org/llama.cpp/releases/download/b10853/llama-b10853-bin-macos-arm64.tar.gz',
-    sha256: '44ac38967081c681880467e7d8ffed0fa4389797a659f446e87bc31c7e82c48b',
+    url: 'https://github.com/ggml-org/llama.cpp/releases/download/b12977/llama-b12977-bin-macos-arm64.tar.gz',
+    sha256: '3eca6041c3a4e1a42c56136c34b88c55f5dc52028b8947f3e688548de1d7b1c9',
   },
 ]
 
@@ -91,7 +91,7 @@ const YT_DLP_SIDECAR = {
   name: YT_DLP_SIDECAR_NAME,
   version: YT_DLP_VERSION,
   url: `https://github.com/yt-dlp/yt-dlp/releases/download/${YT_DLP_VERSION}/yt-dlp_macos`,
-  sha256: '0f192b7ec147ab6288885d6351d9ab67367640029b4377576ef46dd79cf7b202',
+  sha256: '57654854886d0398a798895aadf5173e2749fbb5e249b9f3728022ab376e11fb',
 } as const
 
 function sidecarPath(name: string) {

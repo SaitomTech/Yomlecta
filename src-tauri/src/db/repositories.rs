@@ -1,7 +1,7 @@
 use super::assets::inspect_asset;
 use super::validate_asset_path;
 use serde_json::{json, Map, Value};
-use sqlx::{Row, SqliteConnection, SqlitePool};
+use sqlx::{AssertSqlSafe, Row, SqliteConnection, SqlitePool};
 use std::path::Path;
 
 const OCR_ID_FOR_SLIDE_SQL: &str = "COALESCE(
@@ -586,7 +586,8 @@ pub(crate) async fn load_project_summary(
              WHERE s.article_id = ? AND s.run_id = COALESCE(
                (SELECT visual_run_id FROM article_material_selections WHERE article_id = ?), s.run_id)"
         );
-        let stats = sqlx::query(&stats_query)
+        // The interpolated OCR expression uses a fixed SQL fragment and column name.
+        let stats = sqlx::query(AssertSqlSafe(stats_query))
             .bind(JS_TRIM_CHARACTERS)
             .bind(&article_id)
             .bind(JS_TRIM_CHARACTERS)
