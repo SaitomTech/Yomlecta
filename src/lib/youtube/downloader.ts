@@ -9,7 +9,7 @@ import { getExtension, isSupportedVideo } from '../../features/import/utils'
 import type { VideoExtension, VideoFormatAdjustment } from '../../types/media'
 import type { YoutubeDownloadInput, YoutubeDownloadProgress } from './types'
 
-export const YT_DLP_VERSION = '2026.08.19'
+export const YT_DLP_VERSION = '2026.11.23'
 
 const PROGRESS_PREFIX = 'VLN_PROGRESS:'
 const RESULT_PREFIX = 'VLN_RESULT:'

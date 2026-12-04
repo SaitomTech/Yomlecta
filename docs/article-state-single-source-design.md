@@ -59,7 +59,8 @@ type Article = ArticleMetadata & {
 }
 
 type ProjectArticleEntry =
-  { kind: 'metadata'; metadata: ArticleMetadata } | { kind: 'loaded'; article: Article }
+  | { kind: 'metadata'; metadata: ArticleMetadata }
+  | { kind: 'loaded'; article: Article }
 
 type Project = {
   version: number

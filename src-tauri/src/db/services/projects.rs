@@ -8,7 +8,7 @@ use super::super::{
 };
 use serde::{Deserialize, Serialize};
 use serde_json::{json, Value};
-use sqlx::Row;
+use sqlx::{AssertSqlSafe, Row};
 use std::path::Path;
 use tauri::State;
 
@@ -966,7 +966,8 @@ async fn list_projects_page(
         " WHERE instr(lower(title), lower(?)) > 0".to_string()
     };
     let count_sql = format!("{project_list_cte} SELECT COUNT(*) FROM project_list{filter_clause}");
-    let mut count_query = sqlx::query_scalar::<_, i64>(&count_sql);
+    // The CTE and filter are fixed SQL fragments. Search input is bound below.
+    let mut count_query = sqlx::query_scalar::<_, i64>(AssertSqlSafe(count_sql));
     if !query.is_empty() {
         count_query = count_query.bind(&query);
     }
@@ -989,7 +990,7 @@ async fn list_projects_page(
          SELECT id, last_opened_at FROM project_list{filter_clause}{cursor_clause}
          ORDER BY last_opened_at DESC, id ASC LIMIT ?"
     );
-    let mut list_query = sqlx::query(&sql);
+    let mut list_query = sqlx::query(AssertSqlSafe(sql));
     if !query.is_empty() {
         list_query = list_query.bind(&query);
     }
@@ -1101,7 +1102,8 @@ async fn list_articles_page(
         format!(" WHERE {}", conditions.join(" AND "))
     };
     let count_sql = format!("{cte} SELECT COUNT(*) FROM article_list{filter_clause}");
-    let mut count_query = sqlx::query_scalar::<_, i64>(&count_sql);
+    // The CTE and conditions are fixed SQL fragments. Filter values are bound below.
+    let mut count_query = sqlx::query_scalar::<_, i64>(AssertSqlSafe(count_sql));
     for parameter in &filter_params {
         count_query = count_query.bind(parameter);
     }
@@ -1126,7 +1128,7 @@ async fn list_articles_page(
          FROM article_list{filter_clause}{cursor_clause}
          ORDER BY created_at DESC, id DESC LIMIT ?"
     );
-    let mut list_query = sqlx::query(&list_sql);
+    let mut list_query = sqlx::query(AssertSqlSafe(list_sql));
     for parameter in &filter_params {
         list_query = list_query.bind(parameter);
     }
@@ -1246,13 +1248,12 @@ pub async fn db_check_storage_reference(
         "article" | "video" => {
             let asset_id = asset_id.ok_or_else(|| "asset IDがありません。".to_string())?;
             validate_id(&asset_id, "asset ID")?;
-            let table = if reference_type == "article" {
-                "articles"
+            let query = if reference_type == "article" {
+                "SELECT id FROM articles WHERE id = ? AND project_id = ?"
             } else {
-                "videos"
+                "SELECT id FROM videos WHERE id = ? AND project_id = ?"
             };
-            let query = format!("SELECT id FROM {table} WHERE id = ? AND project_id = ?");
-            sqlx::query_scalar::<_, Option<String>>(&query)
+            sqlx::query_scalar::<_, Option<String>>(query)
                 .bind(asset_id)
                 .bind(&project_id)
                 .fetch_one(&state.pool)

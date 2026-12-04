@@ -27,12 +27,12 @@ TSへ判定を移すためにIPCの読取モデルを増やす必要はない。
 
 ## 責務
 
-| 箇所 | 今回の責務 |
-| --- | --- |
-| `src-tauri/src/db/repositories.rs` | 有効なOCR値の読取、一覧の件数集計、再開ステップ判定 |
-| `src-tauri/src/db/services/projects.rs` | 既存の一覧commandとproject単位のエラー返却を維持 |
-| `src/lib/storage/projectStorage.ts` | 一覧command呼出し、既存のファイル存在確認、並べ替えを維持 |
-| `src/types/project.ts` | 既存の `ProjectSummary` / `ProjectListEntry` を維持 |
+| 箇所                                    | 今回の責務                                                |
+| --------------------------------------- | --------------------------------------------------------- |
+| `src-tauri/src/db/repositories.rs`      | 有効なOCR値の読取、一覧の件数集計、再開ステップ判定       |
+| `src-tauri/src/db/services/projects.rs` | 既存の一覧commandとproject単位のエラー返却を維持          |
+| `src/lib/storage/projectStorage.ts`     | 一覧command呼出し、既存のファイル存在確認、並べ替えを維持 |
+| `src/types/project.ts`                  | 既存の `ProjectSummary` / `ProjectListEntry` を維持       |
 
 ## 有効なOCRの契約
 
@@ -56,11 +56,11 @@ metadata内に古い `rawText` があっても、この値で上書きする。
 
 ## 完了数と空白の契約
 
-| フィールド | 判定 |
-| --- | --- |
-| `slideCount` | 現行queryが対象とするスライドの件数 |
-| `ocrCompleted` | 有効なOCR本文が空白だけではないスライド数 |
-| `articleTarget` | `transcript.raw` が空白だけではないスライド数 |
+| フィールド         | 判定                                                  |
+| ------------------ | ----------------------------------------------------- |
+| `slideCount`       | 現行queryが対象とするスライドの件数                   |
+| `ocrCompleted`     | 有効なOCR本文が空白だけではないスライド数             |
+| `articleTarget`    | `transcript.raw` が空白だけではないスライド数         |
 | `articleCompleted` | `transcript.articleBody` が空白だけではないスライド数 |
 
 空白の定義は既存TSの `String.trim()` と同じ文字集合にする。
@@ -88,20 +88,20 @@ Rustの再開ステップ判定は既存の優先順を維持する。
 集計対象の行を作る直接SQLは読取テストのfixtureに限定する。
 結果を模倣した別集計関数や、テスト専用の保存サービスは作らない。
 
-| 条件 | 期待 |
-| --- | --- |
-| raw本文あり・編集NULL | OCR完了1、詳細もraw本文 |
-| raw本文あり・編集空文字 | OCR完了0、詳細も空文字 |
-| raw本文空文字・編集本文あり | OCR完了1、詳細も編集本文 |
-| metadata本文と編集本文が不一致 | metadata本文が計数へ影響しない |
-| 編集本文が半角空白・改行・タブ・全角空白・NBSP・BOMのみ | OCR完了0 |
-| 本文がU+200Bのみ | 空白とはみなさず完了1 |
-| OCR結果が複数あり、古い結果を明示選択 | 最新結果ではなく選択結果で集計・詳細表示 |
-| 選択行なし・結果が複数あり | 一覧と詳細で同じ最新結果を使用 |
-| OCR結果なし、スライドなし | 対応する完了数は0 |
-| 発話・記事本文が空白のみ／本文あり | `articleTarget` / `articleCompleted` が契約どおり |
-| 初期cropあり・lastVisitedStepがcrop | resumeStepはcrop |
-| 記事なし、検出なし、画像参照なし、export、article-review、通常 | 既存の再開ステップ優先順を維持 |
+| 条件                                                           | 期待                                              |
+| -------------------------------------------------------------- | ------------------------------------------------- |
+| raw本文あり・編集NULL                                          | OCR完了1、詳細もraw本文                           |
+| raw本文あり・編集空文字                                        | OCR完了0、詳細も空文字                            |
+| raw本文空文字・編集本文あり                                    | OCR完了1、詳細も編集本文                          |
+| metadata本文と編集本文が不一致                                 | metadata本文が計数へ影響しない                    |
+| 編集本文が半角空白・改行・タブ・全角空白・NBSP・BOMのみ        | OCR完了0                                          |
+| 本文がU+200Bのみ                                               | 空白とはみなさず完了1                             |
+| OCR結果が複数あり、古い結果を明示選択                          | 最新結果ではなく選択結果で集計・詳細表示          |
+| 選択行なし・結果が複数あり                                     | 一覧と詳細で同じ最新結果を使用                    |
+| OCR結果なし、スライドなし                                      | 対応する完了数は0                                 |
+| 発話・記事本文が空白のみ／本文あり                             | `articleTarget` / `articleCompleted` が契約どおり |
+| 初期cropあり・lastVisitedStepがcrop                            | resumeStepはcrop                                  |
+| 記事なし、検出なし、画像参照なし、export、article-review、通常 | 既存の再開ステップ優先順を維持                    |
 
 空白テストは上記文字集合全体をパラメータ化して確認する。
 詳細読込DTOから期待する有効本文が得られることと、一覧の件数が合うことを同じfixtureで確認する。
