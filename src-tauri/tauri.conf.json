@@ -51,10 +51,10 @@
       "binaries/apple-vision-ocr",
       "binaries/apple-speech-transcriber",
       "binaries/apple-foundation-models",
-      "binaries/apple-translator",
-      "binaries/yt-dlp"
+      "binaries/apple-translator"
     ],
     "resources": {
+      "binaries/yt-dlp-aarch64-apple-darwin": "yt-dlp",
       "binaries/llama-runtime": "llama-runtime",
       "../LICENSE": "LICENSE",
       "../THIRD_PARTY_NOTICES.md": "THIRD_PARTY_NOTICES.md"
