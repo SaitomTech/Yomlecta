@@ -10,7 +10,13 @@ export type SidecarName =
   | 'binaries/apple-speech-transcriber'
   | 'binaries/apple-foundation-models'
   | 'binaries/apple-translator'
-  | 'binaries/yt-dlp'
+
+type BundledCommandName = SidecarName | 'binaries/yt-dlp'
+
+function createBundledCommand(name: BundledCommandName, args: string[]) {
+  // yt-dlp is a resource so the macOS bundler preserves its PyInstaller signature.
+  return name === 'binaries/yt-dlp' ? Command.create(name, args) : Command.sidecar(name, args)
+}
 
 export function getBundledFfmpegPath() {
   return invoke<string>('get_ffmpeg_path')
@@ -168,11 +174,11 @@ export async function openJsonLineSidecar(name: SidecarName, signal?: AbortSigna
 
 /** Runs a sidecar while forwarding stdout/stderr chunks to the caller. */
 export function executeSidecarStreaming(
-  name: SidecarName,
+  name: BundledCommandName,
   args: string[],
   { onStdout, onStderr, signal }: SidecarStreamHandlers = {},
 ) {
-  const command = Command.sidecar(name, args)
+  const command = createBundledCommand(name, args)
   let stdout = ''
   let stderr = ''
   let child: Child | null = null
@@ -249,13 +255,13 @@ export function executeSidecarStreaming(
 }
 
 export function executeSidecar(
-  name: SidecarName,
+  name: BundledCommandName,
   args: string[],
   { signal }: { signal?: AbortSignal } = {},
 ) {
   return signal
     ? executeSidecarStreaming(name, args, { signal })
-    : Command.sidecar(name, args).execute()
+    : createBundledCommand(name, args).execute()
 }
 
 export async function executeSidecarRaw(name: SidecarName, args: string[]) {
